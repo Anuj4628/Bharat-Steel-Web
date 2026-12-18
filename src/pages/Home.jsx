@@ -13,6 +13,7 @@ export default function Home() {
       <Products />
       <div className="h-6 bg-[#F4F2EC] sm:h-10" aria-hidden="true" />
       <ValueAddedServices />
+      <div className="h-6 bg-[#F4F2EC] sm:h-10" aria-hidden="true" />
       <IndustriesWeServe />
       <ServiceAreas />
       <CustomerReviews />

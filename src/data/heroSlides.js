@@ -1,5 +1,5 @@
-import slide1Img from '../assets/Hero sec images/slide 1 image.png';
-import slide2Img from '../assets/Hero sec images/slide 2 img.png';
+import slide1Img from '../assets/Hero sec images/slide 1 image.jpg';
+import slide2Img from '../assets/Hero sec images/slide 2 img.jpg';
 import slide3Img from '../assets/Hero sec images/slide 3 img.jpg';
 
 export const heroSlides = [
