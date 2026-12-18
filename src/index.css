@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes industries-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.industries-marquee-track {
+  animation: industries-marquee 32s linear infinite;
+  will-change: transform;
+}
+
+.industries-marquee-wrapper:hover .industries-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industries-marquee-track {
+    animation: none;
+  }
+}
