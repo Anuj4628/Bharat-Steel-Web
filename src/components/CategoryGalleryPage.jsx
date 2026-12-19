@@ -38,6 +38,87 @@ export default function CategoryGalleryPage({ title, breadcrumbLabel, images }) 
   );
 
   useEffect(() => {
+    const pageTitle =
+      currentCategory.seoTitle ||
+      `Best ${breadcrumbLabel} in Mumbai | Bharat Steel Furniture`;
+    const pageDescription =
+      currentCategory.metaDescription || currentCategory.overview;
+    const canonicalUrl = `${window.location.origin}${pathname}`;
+
+    document.title = pageTitle;
+
+    const setMeta = (attr, key, content) => {
+      let el = document.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+
+    setMeta('name', 'description', pageDescription);
+    setMeta('property', 'og:title', pageTitle);
+    setMeta('property', 'og:description', pageDescription);
+    setMeta('property', 'og:url', canonicalUrl);
+
+    let canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (!canonicalEl) {
+      canonicalEl = document.createElement('link');
+      canonicalEl.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.setAttribute('href', canonicalUrl);
+
+    const ldJsonId = 'product-category-jsonld';
+    let scriptEl = document.getElementById(ldJsonId);
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = ldJsonId;
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            {
+              '@type': 'ListItem',
+              position: 1,
+              name: 'Home',
+              item: `${window.location.origin}/`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 2,
+              name: 'Our Products',
+              item: `${window.location.origin}/products`,
+            },
+            {
+              '@type': 'ListItem',
+              position: 3,
+              name: breadcrumbLabel,
+              item: canonicalUrl,
+            },
+          ],
+        },
+        {
+          '@type': 'Product',
+          name: `Best ${breadcrumbLabel} in Mumbai`,
+          description: pageDescription,
+          brand: {
+            '@type': 'Brand',
+            name: 'Bharat Steel Furniture',
+          },
+          url: canonicalUrl,
+        },
+      ],
+    });
+  }, [breadcrumbLabel, currentCategory, pathname]);
+
+  useEffect(() => {
     if (selectedIndex === null) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') closeLightbox();

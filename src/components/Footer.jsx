@@ -197,8 +197,21 @@ export default function Footer() {
 
       {/* Bottom Copyright Bar */}
       <div className="border-t border-white/10 bg-[#0A1E15] py-4">
-        <div className="mx-auto max-w-7xl px-4 text-center text-[13px] text-stone-400 sm:px-6 lg:px-8">
-          &copy; {new Date().getFullYear()} {contactConfig.companyName}. All rights reserved.
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 text-center text-[13px] text-stone-400 sm:flex-row sm:px-6 lg:px-8">
+          <span>
+            &copy; {new Date().getFullYear()} {contactConfig.companyName}. All rights reserved.
+          </span>
+          <span className="text-[12px] font-medium tracking-[0.08em] text-stone-400 uppercase">
+            SEO &amp; DESIGN BY{' '}
+            <a
+              href="https://sunmargindia.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#FF8C38] transition-colors hover:text-white"
+            >
+              SUNMARG INDIA
+            </a>
+          </span>
         </div>
       </div>
     </footer>

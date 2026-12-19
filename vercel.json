@@ -1,0 +1,42 @@
+{
+  "redirects": [
+    { "source": "/products/railing-turnkey-project", "destination": "/products/best-railing-turnkey-projects-mumbai", "permanent": true },
+    { "source": "/products/ss-benches", "destination": "/products/best-stainless-steel-benches-mumbai", "permanent": true },
+    { "source": "/products/stainless-steel-garden-bench", "destination": "/products/best-stainless-steel-benches-mumbai", "permanent": true },
+    { "source": "/products/ss-dustbin", "destination": "/products/best-stainless-steel-dustbins-mumbai", "permanent": true },
+    { "source": "/products/ss-bicycle-stand", "destination": "/products/best-stainless-steel-bicycle-stands-mumbai", "permanent": true },
+    { "source": "/products/ss-bollards", "destination": "/products/best-stainless-steel-bollards-mumbai", "permanent": true },
+    { "source": "/products/ss-bus-shelter", "destination": "/products/best-stainless-steel-bus-shelters-mumbai", "permanent": true },
+    { "source": "/products/bus-stop-shelter", "destination": "/products/best-stainless-steel-bus-shelters-mumbai", "permanent": true },
+    { "source": "/products/ss-design-steel-furniture", "destination": "/products/best-stainless-steel-design-furniture-mumbai", "permanent": true },
+    { "source": "/products/stainless-steel-table-and-chairs", "destination": "/products/best-stainless-steel-design-furniture-mumbai", "permanent": true },
+    { "source": "/products/ss-safety-door-and-frames", "destination": "/products/best-stainless-steel-safety-doors-frames-mumbai", "permanent": true },
+    { "source": "/products/stainless-steel-gate-and-grill", "destination": "/products/best-stainless-steel-safety-doors-frames-mumbai", "permanent": true },
+    { "source": "/products/ss-drywall-stone-cladding-clamp", "destination": "/products/best-stainless-steel-drywall-stone-cladding-clamps-mumbai", "permanent": true },
+    { "source": "/products/gratings", "destination": "/products/best-industrial-steel-gratings-mumbai", "permanent": true },
+    { "source": "/products/turnkey-projects", "destination": "/products/best-industrial-turnkey-projects-mumbai", "permanent": true },
+    { "source": "/products/expansion-joint", "destination": "/products/best-expansion-joints-mumbai", "permanent": true },
+    { "source": "/products/custom-fabrication", "destination": "/products/best-custom-metal-fabrication-mumbai", "permanent": true },
+    { "source": "/products/steel-sliding-stretcher", "destination": "/products/best-custom-metal-fabrication-mumbai", "permanent": true },
+    { "source": "/products/ss-corner-guard", "destination": "/products/best-stainless-steel-corner-guards-mumbai", "permanent": true },
+    { "source": "/products/ss-planters", "destination": "/products/best-stainless-steel-planters-mumbai", "permanent": true },
+    { "source": "/products/residential-railing", "destination": "/products/best-residential-stainless-steel-railings-mumbai", "permanent": true },
+    { "source": "/products/ss-cladding", "destination": "/products/best-stainless-steel-cladding-mumbai", "permanent": true },
+    { "source": "/products/exterior-ss-cladding", "destination": "/products/best-stainless-steel-cladding-mumbai", "permanent": true },
+    { "source": "/products/pvd-design-furniture", "destination": "/products/best-pvd-coated-steel-furniture-mumbai", "permanent": true },
+    { "source": "/products/metal-wall-art", "destination": "/products/best-metal-wall-art-mumbai", "permanent": true },
+    { "source": "/products/water-jet-steel-design", "destination": "/products/best-waterjet-cut-steel-designs-mumbai", "permanent": true },
+    { "source": "/products/pvd-coated-screens", "destination": "/products/best-pvd-coated-steel-screens-partitions-mumbai", "permanent": true },
+    { "source": "/products/exterior-ss-railing", "destination": "/products/best-stainless-steel-railings-mumbai", "permanent": true },
+    { "source": "/products/ss-pipe-glass-railing", "destination": "/products/best-stainless-steel-railings-mumbai", "permanent": true },
+    { "source": "/products/facades", "destination": "/products/best-architectural-facade-systems-mumbai", "permanent": true },
+    { "source": "/products/canopy", "destination": "/products/best-stainless-steel-canopies-mumbai", "permanent": true },
+    { "source": "/products/glass-canopy-and-shed", "destination": "/products/best-stainless-steel-canopies-mumbai", "permanent": true },
+    { "source": "/products/pergolas", "destination": "/products/best-stainless-steel-pergolas-mumbai", "permanent": true },
+    { "source": "/products/ss-swings", "destination": "/products/best-stainless-steel-swings-mumbai", "permanent": true },
+    { "source": "/products/aluminium-sliding-windows", "destination": "/products/best-aluminium-sliding-windows-mumbai", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

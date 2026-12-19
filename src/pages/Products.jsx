@@ -92,67 +92,60 @@ export default function Products() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-            {products.map((product) => (
-              <article
-                key={product.id}
-                className="group flex flex-col overflow-hidden rounded-[4px] border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E66400]/60 hover:shadow-md"
-              >
-                {/* Product Image */}
+            {products.map((product) => {
+              const targetUrl = product.route || `/products/${product.slug}`;
+              return (
                 <Link
-                  to={`/products/${product.slug}`}
-                  className="relative h-[230px] w-full overflow-hidden bg-stone-100 sm:h-[240px] lg:h-[250px]"
+                  key={product.id}
+                  to={targetUrl}
+                  className="group flex flex-col overflow-hidden rounded-[4px] border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E66400]/60 hover:shadow-md"
                 >
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                </Link>
+                  {/* Product Image */}
+                  <div className="relative h-[230px] w-full overflow-hidden bg-stone-100 sm:h-[240px] lg:h-[250px]">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
 
-                {/* Card Content */}
-                <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
-                  <div>
-                    <span className="text-[11px] font-bold tracking-[0.12em] text-[#146C32] uppercase">
-                      {product.category}
-                    </span>
-                    <h2 className="mt-1 font-['Oswald',sans-serif] text-[22px] leading-tight font-bold tracking-[0.01em] text-[#1A232C] uppercase">
-                      <Link
-                        to={`/products/${product.slug}`}
-                        className="transition-colors duration-200 group-hover:text-[#E66400]"
-                      >
+                  {/* Card Content */}
+                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                    <div>
+                      <span className="text-[11px] font-bold tracking-[0.12em] text-[#146C32] uppercase">
+                        {product.category}
+                      </span>
+                      <h2 className="mt-1 font-['Oswald',sans-serif] text-[22px] leading-tight font-bold tracking-[0.01em] text-[#1A232C] uppercase transition-colors duration-200 group-hover:text-[#E66400]">
                         {product.name}
-                      </Link>
-                    </h2>
-                    <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.55] text-[#4A5562]">
-                      {product.shortDescription}
-                    </p>
-                  </div>
+                      </h2>
+                      <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.55] text-[#4A5562]">
+                        {product.shortDescription}
+                      </p>
+                    </div>
 
-                  <div className="mt-3.5 border-t border-stone-100 pt-3">
-                    <Link
-                      to={`/products/${product.slug}`}
-                      className="inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.06em] text-[#E66400] uppercase transition-colors duration-200 hover:text-[#C95400]"
-                    >
-                      <span>View Details</span>
-                      <svg
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.4"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12" />
-                        <polyline points="12 5 19 12 12 19" />
-                      </svg>
-                    </Link>
+                    <div className="mt-3.5 border-t border-stone-100 pt-3">
+                      <span className="inline-flex items-center gap-2 text-[13px] font-bold tracking-[0.06em] text-[#E66400] uppercase transition-colors duration-200 group-hover:text-[#C95400]">
+                        <span>View Details</span>
+                        <svg
+                          className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="5" y1="12" x2="19" y2="12" />
+                          <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

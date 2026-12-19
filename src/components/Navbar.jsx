@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import bharatLogo from '../assets/logo/bharat-logo.png';
 import { navLinks } from '../data/navigation';
+import { PRODUCT_ROUTE_BY_MENU_ITEM } from '../data/productCategories';
 
 const megaMenuColumns = [
   {
@@ -231,63 +232,7 @@ export default function Navbar() {
                   {col.items.map((item) => (
                     <li key={item}>
                       <Link
-                        to={
-                          item === 'Railings Turnkey Project'
-                            ? '/products/railing-turnkey-project'
-                            : item === 'SS Benches'
-                              ? '/products/ss-benches'
-                              : item === 'SS Bus Shelter'
-                                ? '/products/ss-bus-shelter'
-                                : item === 'SS Dustbin'
-                                  ? '/products/ss-dustbin'
-                                  : item === 'SS Bicycle Stand'
-                                    ? '/products/ss-bicycle-stand'
-                                    : item === 'SS Bollards'
-                                      ? '/products/ss-bollards'
-                                      : item === 'SS Design Steel Furniture'
-                                        ? '/products/ss-design-steel-furniture'
-                                        : item === 'SS Safety Door And Frames'
-                                          ? '/products/ss-safety-door-and-frames'
-                                          : item === 'SS Drywall Stone Cladding Clamp'
-                                            ? '/products/ss-drywall-stone-cladding-clamp'
-                                            : item === 'Gratings'
-                                              ? '/products/gratings'
-                                              : item === 'Turnkey Projects'
-                                                ? '/products/turnkey-projects'
-                                                : item === 'Expansion Joint'
-                                                  ? '/products/expansion-joint'
-                                                  : item === 'Custom Fabrication'
-                                                    ? '/products/custom-fabrication'
-                                                    : item === 'SS Corner Guard'
-                                                      ? '/products/ss-corner-guard'
-                                                      : item === 'SS Planters'
-                                                        ? '/products/ss-planters'
-                                                        : item === 'Residential Railing'
-                                                          ? '/products/residential-railing'
-                                                          : item === 'SS Railing'
-                                                            ? '/products/exterior-ss-railing'
-                                                            : item === 'Facades'
-                                                              ? '/products/facades'
-                                                              : item === 'Canopies'
-                                                                ? '/products/canopy'
-                                                                : item === 'Pergola'
-                                                                  ? '/products/pergolas'
-                                                                  : item === 'SS Swing'
-                                                                    ? '/products/ss-swings'
-                                                                    : item === 'SS Cladding'
-                                                            ? col.title === 'EXTERIOR PROJECTS'
-                                                              ? '/products/exterior-ss-cladding'
-                                                              : '/products/ss-cladding'
-                                                            : item === 'PVD Design Furniture'
-                                                              ? '/products/pvd-design-furniture'
-                                                              : item === 'Metal Wall Art'
-                                                                ? '/products/metal-wall-art'
-                                                                : item === 'Water Jet Steel Design'
-                                                                  ? '/products/water-jet-steel-design'
-                                                                  : item === 'SS PVD Coated Screen And Partitions'
-                                                                    ? '/products/pvd-coated-screens'
-                                                                    : '/products'
-                        }
+                        to={PRODUCT_ROUTE_BY_MENU_ITEM[item] || '/products'}
                         onClick={() => setIsMegaOpen(false)}
                         className="group flex items-center gap-2 py-2 text-[13.5px] font-medium text-[#4A5562] transition-colors hover:text-[#E66400]"
                       >

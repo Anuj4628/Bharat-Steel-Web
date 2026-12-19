@@ -10,7 +10,8 @@ import steelStretcherImg from '../assets/our product/Steel Sliding Stretcher.web
 export const products = [
   {
     id: 1,
-    slug: 'bus-stop-shelter',
+    slug: 'best-stainless-steel-bus-shelters-mumbai',
+    route: '/products/best-stainless-steel-bus-shelters-mumbai',
     name: 'Bus Stop',
     category: 'Infrastructure & Public Transit',
     image: busStopImg,
@@ -26,7 +27,8 @@ export const products = [
   },
   {
     id: 2,
-    slug: 'glass-canopy-and-shed',
+    slug: 'best-stainless-steel-canopies-mumbai',
+    route: '/products/best-stainless-steel-canopies-mumbai',
     name: 'Glass Canopy & Shed',
     category: 'Architectural Steel & Glass',
     image: glassCanopyImg,
@@ -42,7 +44,8 @@ export const products = [
   },
   {
     id: 3,
-    slug: 'ss-pipe-glass-railing',
+    slug: 'best-stainless-steel-railings-mumbai',
+    route: '/products/best-stainless-steel-railings-mumbai',
     name: 'SS Pipe & Glass Railing',
     category: 'Railings & Safety Systems',
     image: ssRailingImg,
@@ -58,7 +61,8 @@ export const products = [
   },
   {
     id: 4,
-    slug: 'stainless-steel-garden-bench',
+    slug: 'best-stainless-steel-benches-mumbai',
+    route: '/products/best-stainless-steel-benches-mumbai',
     name: 'Stainless Steel Garden Bench',
     category: 'Steel Furniture',
     image: gardenBenchImg,
@@ -74,7 +78,8 @@ export const products = [
   },
   {
     id: 5,
-    slug: 'aluminium-sliding-windows',
+    slug: 'best-aluminium-sliding-windows-mumbai',
+    route: '/products/best-aluminium-sliding-windows-mumbai',
     name: 'Aluminium Sliding Windows',
     category: 'Architectural Frames & Windows',
     image: aluminiumWindowsImg,
@@ -90,7 +95,8 @@ export const products = [
   },
   {
     id: 6,
-    slug: 'stainless-steel-gate-and-grill',
+    slug: 'best-stainless-steel-safety-doors-frames-mumbai',
+    route: '/products/best-stainless-steel-safety-doors-frames-mumbai',
     name: 'Stainless Steel Gate & Grill',
     category: 'Steel Grilling & Fabrication',
     image: ssGateGrillImg,
@@ -106,7 +112,8 @@ export const products = [
   },
   {
     id: 7,
-    slug: 'stainless-steel-table-and-chairs',
+    slug: 'best-stainless-steel-design-furniture-mumbai',
+    route: '/products/best-stainless-steel-design-furniture-mumbai',
     name: 'Stainless Steel Table & Chairs',
     category: 'Steel Furniture',
     image: ssTableChairsImg,
@@ -122,7 +129,8 @@ export const products = [
   },
   {
     id: 8,
-    slug: 'steel-sliding-stretcher',
+    slug: 'best-custom-metal-fabrication-mumbai',
+    route: '/products/best-custom-metal-fabrication-mumbai',
     name: 'Steel Sliding Stretcher',
     category: 'Industrial & Utility Equipment',
     image: steelStretcherImg,
