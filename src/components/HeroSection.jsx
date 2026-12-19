@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { heroSlides } from '../data/heroSlides';
 
-const AUTOPLAY_INTERVAL = 6500;
+const AUTOPLAY_INTERVAL = 3500;
 
 export default function HeroSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -39,6 +39,18 @@ export default function HeroSection() {
     goToSlide(currentIndex - 1);
   }, [currentIndex, goToSlide]);
 
+  // Preload slide images once to prevent transition flicker
+  useEffect(() => {
+    heroSlides.forEach((slide) => {
+      const img = new Image();
+      img.src = slide.image;
+      if (slide.logo) {
+        const logo = new Image();
+        logo.src = slide.logo;
+      }
+    });
+  }, []);
+
   // Continuous autoplay — never pauses on hover
   useEffect(() => {
     startAutoplay();
@@ -47,7 +59,7 @@ export default function HeroSection() {
     };
   }, [startAutoplay]);
 
-  // GSAP cinematic slide transition
+  // GSAP fast, smooth slide transition (~500ms)
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
@@ -55,8 +67,8 @@ export default function HeroSection() {
       if (bgRef.current) {
         tl.fromTo(
           bgRef.current,
-          { scale: 1.08, opacity: 0.75 },
-          { scale: 1, opacity: 1, duration: 1.35, ease: 'power3.out' },
+          { scale: 1.04, opacity: 0.85 },
+          { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' },
           0
         );
       }
@@ -65,15 +77,15 @@ export default function HeroSection() {
         const items = contentRef.current.querySelectorAll('.hero-animate');
         tl.fromTo(
           items,
-          { y: 22, opacity: 0 },
+          { y: 14, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.85,
-            stagger: 0.09,
-            ease: 'expo.out',
+            duration: 0.45,
+            stagger: 0.04,
+            ease: 'power2.out',
           },
-          0.12
+          0.05
         );
       }
     }, heroRef);
@@ -112,100 +124,166 @@ export default function HeroSection() {
         className="absolute inset-0 h-full w-full object-cover object-center will-change-transform"
       />
 
-      {/* Left-Aligned Frosted Content Card */}
-      <div className="relative z-10 flex flex-1 items-center px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-6 xl:px-16">
+      {/* Content Container */}
+      {activeSlide.isCenteredShowcase ? (
+        /* Project Showcase Layout (Ramada / Raheja / DMart Slides) */
         <div
-          ref={contentRef}
-          key={`content-${activeSlide.id}`}
-          className="w-full max-w-2xl rounded-[4px] border-l-4 border-[#E66400] bg-[#0A1116]/65 p-5 backdrop-blur-md sm:p-7"
-        >
-          {/* Category Label */}
-          <div className="hero-animate mb-3 flex items-center gap-3">
-            <span className="h-[2px] w-7 bg-[#E66400]" />
-            <span className="text-[12px] font-bold tracking-[0.16em] text-[#FF8C38] uppercase sm:text-[13px]">
-              {activeSlide.category}
-            </span>
-          </div>
-
-          {/* Main Heading */}
-          <h1 className="hero-animate font-['Oswald',sans-serif] text-[clamp(2.35rem,4.4vw,4.35rem)] leading-[1.02] font-bold tracking-[0.01em] text-white uppercase">
-            {activeSlide.headline}
-          </h1>
-
-          {/* Supporting Description */}
-          <p className="hero-animate mt-4 max-w-xl text-[15px] leading-[1.7] font-medium text-stone-200 sm:text-[17px]">
-            {activeSlide.description}
-          </p>
-
-          {/* Compact Project Information Labels */}
-          <div className="hero-animate mt-5 flex flex-wrap items-center gap-3">
-            <div className="inline-flex items-center gap-2 rounded-[4px] border border-white/20 bg-[#0A1116]/65 px-3.5 py-2 backdrop-blur-[2px]">
-              <span className="text-[11px] font-bold tracking-[0.1em] text-stone-300 uppercase">
-                Associated Company:
+            className={`relative z-10 flex flex-1 items-center px-5 py-8 sm:px-8 lg:px-12 xl:px-16 ${
+              activeSlide.cardAlign === 'center'
+                ? 'justify-center'
+                : activeSlide.cardAlign === 'left'
+                  ? 'justify-start'
+                  : 'justify-end'
+            }`}
+          >
+            <div
+              ref={contentRef}
+              key={`content-${activeSlide.id}`}
+              className={`flex w-full max-w-xl flex-col rounded-[4px] bg-[#0A1116]/65 px-6 py-7 backdrop-blur-md sm:px-8 sm:py-8 ${
+                activeSlide.cardAlign === 'center'
+                  ? 'items-center border border-white/15 text-center'
+                  : activeSlide.cardAlign === 'left'
+                    ? 'items-start border-l-4 border-[#E66400] text-left'
+                    : 'items-start border-r-4 border-[#E66400] text-left'
+              }`}
+            >
+              <span className="hero-animate text-[12px] font-bold tracking-[0.22em] text-[#FF8C38] uppercase sm:text-[13px]">
+                {activeSlide.category}
               </span>
-              <span className="text-[13px] font-bold tracking-[0.03em] text-[#FF8C38] sm:text-[14px]">
-                {activeSlide.associatedCompany}
+
+              <h1 className="hero-animate mt-2 font-['Oswald',sans-serif] text-[clamp(2.75rem,5.4vw,4.75rem)] leading-[0.98] font-bold tracking-[0.02em] text-white uppercase">
+                {activeSlide.headline}
+              </h1>
+
+              <h2 className="hero-animate mt-2 font-['Oswald',sans-serif] text-[clamp(1.25rem,2.2vw,1.75rem)] font-semibold tracking-[0.14em] text-[#F4F2EC] uppercase">
+                {activeSlide.location}
+              </h2>
+
+              {activeSlide.route && (
+                <p className="hero-animate mt-1.5 text-[13px] font-bold tracking-[0.18em] text-[#FF8C38] uppercase sm:text-[14px]">
+                  {activeSlide.route}
+                </p>
+              )}
+
+              <p className="hero-animate mt-4 text-[15px] font-medium italic tracking-[0.02em] text-stone-200 sm:text-[17px]">
+                {activeSlide.tagline}
+              </p>
+
+              {/* Official Logo */}
+              {activeSlide.logo && (
+                <div className="hero-animate mt-6 flex flex-col items-start">
+                  {activeSlide.associatedWithLabel && (
+                    <span className="mb-2 text-[11px] font-bold tracking-[0.16em] text-[#FF8C38] uppercase">
+                      {activeSlide.associatedWithLabel}
+                    </span>
+                  )}
+                  <div className="rounded-[4px] bg-white px-5 py-3 shadow-md sm:px-6 sm:py-3.5">
+                    <img
+                      src={activeSlide.logo}
+                      alt={activeSlide.logoAlt}
+                      className="h-12 w-auto object-contain sm:h-14"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+        </div>
+      ) : (
+        /* Left-Aligned Frosted Content Card (Other Slides) */
+        <div className="relative z-10 flex flex-1 items-center px-5 py-6 sm:px-8 sm:py-8 lg:px-12 lg:py-6 xl:px-16">
+          <div
+            ref={contentRef}
+            key={`content-${activeSlide.id}`}
+            className="w-full max-w-2xl rounded-[4px] border-l-4 border-[#E66400] bg-[#0A1116]/65 p-5 backdrop-blur-md sm:p-7"
+          >
+            {/* Category Label */}
+            <div className="hero-animate mb-3 flex items-center gap-3">
+              <span className="h-[2px] w-7 bg-[#E66400]" />
+              <span className="text-[12px] font-bold tracking-[0.16em] text-[#FF8C38] uppercase sm:text-[13px]">
+                {activeSlide.category}
               </span>
             </div>
 
-            {activeSlide.location && (
+            {/* Main Heading */}
+            <h1 className="hero-animate font-['Oswald',sans-serif] text-[clamp(2.35rem,4.4vw,4.35rem)] leading-[1.02] font-bold tracking-[0.01em] text-white uppercase">
+              {activeSlide.headline}
+            </h1>
+
+            {/* Supporting Description */}
+            <p className="hero-animate mt-4 max-w-xl text-[15px] leading-[1.7] font-medium text-stone-200 sm:text-[17px]">
+              {activeSlide.description}
+            </p>
+
+            {/* Compact Project Information Labels */}
+            <div className="hero-animate mt-5 flex flex-wrap items-center gap-3">
               <div className="inline-flex items-center gap-2 rounded-[4px] border border-white/20 bg-[#0A1116]/65 px-3.5 py-2 backdrop-blur-[2px]">
                 <span className="text-[11px] font-bold tracking-[0.1em] text-stone-300 uppercase">
-                  Location:
+                  Associated Company:
                 </span>
-                <span className="text-[13px] font-bold tracking-[0.03em] text-white sm:text-[14px]">
-                  {activeSlide.location}
+                <span className="text-[13px] font-bold tracking-[0.03em] text-[#FF8C38] sm:text-[14px]">
+                  {activeSlide.associatedCompany}
                 </span>
               </div>
-            )}
-          </div>
 
-          {/* Two CTA Buttons */}
-          <div className="hero-animate mt-7 flex flex-wrap items-center gap-3.5">
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 rounded-[4px] bg-[#E66400] px-6 py-3.5 text-[14px] font-bold tracking-[0.06em] text-white uppercase transition-colors duration-200 hover:bg-[#C95400]"
-            >
-              <span>EXPLORE OUR PROJECTS</span>
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <line x1="7" y1="17" x2="17" y2="7" />
-                <polyline points="7 7 17 7 17 17" />
-              </svg>
-            </Link>
+              {activeSlide.location && (
+                <div className="inline-flex items-center gap-2 rounded-[4px] border border-white/20 bg-[#0A1116]/65 px-3.5 py-2 backdrop-blur-[2px]">
+                  <span className="text-[11px] font-bold tracking-[0.1em] text-stone-300 uppercase">
+                    Location:
+                  </span>
+                  <span className="text-[13px] font-bold tracking-[0.03em] text-white sm:text-[14px]">
+                    {activeSlide.location}
+                  </span>
+                </div>
+              )}
+            </div>
 
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-2 rounded-[4px] border border-white/35 bg-[#0A1116]/60 px-6 py-3.5 text-[14px] font-bold tracking-[0.06em] text-white uppercase backdrop-blur-[2px] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#1A232C]"
-            >
-              <span>REQUEST A QUOTE</span>
-              <svg
-                className="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
+            {/* Two CTA Buttons */}
+            <div className="hero-animate mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-[4px] bg-[#E66400] px-6 py-3.5 text-[14px] font-bold tracking-[0.06em] text-white uppercase transition-colors duration-200 hover:bg-[#C95400]"
               >
-                <polyline points="9 18 15 12 9 6" />
-              </svg>
-            </Link>
+                <span>EXPLORE OUR PROJECTS</span>
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <line x1="7" y1="17" x2="17" y2="7" />
+                  <polyline points="7 7 17 7 17 17" />
+                </svg>
+              </Link>
+
+              <Link
+                to="/contact"
+                className="inline-flex items-center gap-2 rounded-[4px] border border-white/35 bg-[#0A1116]/60 px-6 py-3.5 text-[14px] font-bold tracking-[0.06em] text-white uppercase backdrop-blur-[2px] transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#1A232C]"
+              >
+                <span>REQUEST A QUOTE</span>
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="9 18 15 12 9 6" />
+                </svg>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Bottom Slider Navigation: 01 / 03 + Progress Bars (Left) & Prev/Next Arrows (Right) */}
-      <div className="relative z-10 px-5 pb-5 sm:px-8 lg:px-12 lg:pb-6 xl:px-16">
+      {/* Bottom Slider Navigation: Counter + Progress Bars (Left) & Prev/Next Arrows (Right) */}
+      <div className="relative z-10 px-5 pr-20 pb-5 sm:px-8 sm:pr-24 lg:px-12 lg:pr-24 lg:pb-6 xl:px-16 xl:pr-24">
         <div className="flex items-center justify-between">
           {/* Slide Counter & Three Progress Indicators */}
           <div

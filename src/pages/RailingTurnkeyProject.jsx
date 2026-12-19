@@ -1,0 +1,27 @@
+import CategoryGalleryPage from '../components/CategoryGalleryPage';
+
+const imageModules = import.meta.glob('../assets/All Products/Railing turnkey project/*.webp', {
+  eager: true,
+  import: 'default',
+});
+
+const railingTurnkeyImages = Object.entries(imageModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, src], index) => {
+    const num = String(index + 1).padStart(2, '0');
+    return {
+      src,
+      alt: `Railing Turnkey Project ${num} by Bharat Steel Furniture`,
+      label: `Railing Turnkey Project ${num}`,
+    };
+  });
+
+export default function RailingTurnkeyProject() {
+  return (
+    <CategoryGalleryPage
+      title="RAILING TURNKEY PROJECT"
+      breadcrumbLabel="Railing Turnkey Project"
+      images={railingTurnkeyImages}
+    />
+  );
+}

@@ -1,10 +1,79 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import bharatLogo from '../assets/logo/bharat-logo.png';
 import { navLinks } from '../data/navigation';
 
+const megaMenuColumns = [
+  {
+    id: 1,
+    title: 'STEEL PRODUCTS',
+    items: [
+      'Railings Turnkey Project',
+      'SS Benches',
+      'SS Dustbin',
+      'SS Bicycle Stand',
+      'SS Bollards',
+      'SS Bus Shelter',
+      'SS Design Steel Furniture',
+      'SS Safety Door And Frames',
+      'SS Drywall Stone Cladding Clamp',
+    ],
+  },
+  {
+    id: 2,
+    title: 'INDUSTRIAL PROJECTS',
+    items: [
+      'Gratings',
+      'Turnkey Projects',
+      'Expansion Joint',
+      'Custom Fabrication',
+      'SS Corner Guard',
+    ],
+  },
+  {
+    id: 3,
+    title: 'INTERIOR PROJECTS',
+    items: [
+      'SS Planters',
+      'Residential Railing',
+      'SS Cladding',
+      'PVD Design Furniture',
+      'Metal Wall Art',
+      'Water Jet Steel Design',
+      'SS PVD Coated Screen And Partitions',
+    ],
+  },
+  {
+    id: 4,
+    title: 'EXTERIOR PROJECTS',
+    items: [
+      'SS Cladding',
+      'SS Railing',
+      'Facades',
+      'Canopies',
+      'SS Benches',
+      'Pergola',
+      'SS Swing',
+    ],
+  },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isMegaOpen, setIsMegaOpen] = useState(false);
+  const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const closeTimerRef = useRef(null);
+
+  const openMegaMenu = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    setIsMegaOpen(true);
+  };
+
+  const closeMegaMenu = () => {
+    closeTimerRef.current = setTimeout(() => {
+      setIsMegaOpen(false);
+    }, 120);
+  };
 
   return (
     <header className="sticky top-0 z-50 overflow-x-clip border-b-[3px] border-b-[#E66400] bg-white">
@@ -34,30 +103,54 @@ export default function Navbar() {
         >
           <div className="flex items-center gap-4 xl:gap-6 2xl:gap-7">
             <ul className="flex items-center gap-3.5 xl:gap-5 2xl:gap-7">
-              {navLinks.map((link) => (
-                <li key={link.path}>
-                  <NavLink
-                    to={link.path}
-                    end={link.path === '/'}
-                    className={({ isActive }) =>
-                      `group relative inline-flex items-center py-2 text-[13.5px] font-bold tracking-[0.04em] text-white whitespace-nowrap transition-opacity duration-200 xl:text-[15px] 2xl:text-[16px] ${
-                        isActive ? 'opacity-100' : 'opacity-95 hover:opacity-100'
-                      }`
-                    }
+              {navLinks.map((link) => {
+                const isProducts = link.path === '/products';
+                return (
+                  <li
+                    key={link.path}
+                    onMouseEnter={isProducts ? openMegaMenu : undefined}
+                    onMouseLeave={isProducts ? closeMegaMenu : undefined}
                   >
-                    {({ isActive }) => (
-                      <>
-                        <span>{link.name}</span>
-                        <span
-                          className={`absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-white transition-transform duration-300 ease-out ${
-                            isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
-                          }`}
-                        />
-                      </>
-                    )}
-                  </NavLink>
-                </li>
-              ))}
+                    <NavLink
+                      to={link.path}
+                      end={link.path === '/'}
+                      onClick={() => setIsMegaOpen(false)}
+                      className={({ isActive }) =>
+                        `group relative inline-flex items-center gap-1 py-2 text-[13.5px] font-bold tracking-[0.04em] text-white whitespace-nowrap transition-opacity duration-200 xl:text-[15px] 2xl:text-[16px] ${
+                          isActive ? 'opacity-100' : 'opacity-95 hover:opacity-100'
+                        }`
+                      }
+                    >
+                      {({ isActive }) => (
+                        <>
+                          <span>{link.name}</span>
+                          {isProducts && (
+                            <svg
+                              className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                                isMegaOpen ? 'rotate-180' : ''
+                              }`}
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="2.5"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              aria-hidden="true"
+                            >
+                              <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                          )}
+                          <span
+                            className={`absolute bottom-0 left-0 h-[2.5px] w-full origin-left bg-white transition-transform duration-300 ease-out ${
+                              isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                            }`}
+                          />
+                        </>
+                      )}
+                    </NavLink>
+                  </li>
+                );
+              })}
             </ul>
 
             {/* GET QUOTE Button: White with Green Bottom-to-Top Fill on Hover */}
@@ -113,6 +206,84 @@ export default function Navbar() {
         </div>
       </nav>
 
+      {/* Desktop Full-Width Mega Menu for OUR PRODUCTS */}
+      <div
+        onMouseEnter={openMegaMenu}
+        onMouseLeave={closeMegaMenu}
+        className={`absolute top-full right-0 left-0 z-50 hidden border-b border-stone-200 bg-white shadow-xl transition-all duration-200 ease-out lg:block ${
+          isMegaOpen
+            ? 'pointer-events-auto translate-y-0 opacity-100'
+            : 'pointer-events-none -translate-y-2 opacity-0'
+        }`}
+      >
+        <div className="mx-auto max-w-7xl px-6 py-8 xl:px-8">
+          <div className="grid grid-cols-4 gap-7">
+            {megaMenuColumns.map((col) => (
+              <div key={col.id} className="flex flex-col">
+                {/* Category Heading + Thin Orange Underline */}
+                <h3 className="text-[14px] font-bold tracking-[0.06em] text-[#1A232C] uppercase">
+                  {col.title}
+                </h3>
+                <span className="mt-1.5 mb-3 h-[2px] w-12 bg-[#E66400]" />
+
+                {/* Vertical Product Links */}
+                <ul className="divide-y divide-stone-100">
+                  {col.items.map((item) => (
+                    <li key={item}>
+                      <Link
+                        to={
+                          item === 'Railings Turnkey Project'
+                            ? '/products/railing-turnkey-project'
+                            : item === 'SS Benches'
+                              ? '/products/ss-benches'
+                              : item === 'SS Bus Shelter'
+                                ? '/products/ss-bus-shelter'
+                                : item === 'SS Dustbin'
+                                  ? '/products/ss-dustbin'
+                                  : item === 'SS Bicycle Stand'
+                                    ? '/products/ss-bicycle-stand'
+                                    : item === 'SS Bollards'
+                                      ? '/products/ss-bollards'
+                                      : item === 'SS Design Steel Furniture'
+                                        ? '/products/ss-design-steel-furniture'
+                                        : item === 'SS Safety Door And Frames'
+                                          ? '/products/ss-safety-door-and-frames'
+                                          : item === 'SS Drywall Stone Cladding Clamp'
+                                            ? '/products/ss-drywall-stone-cladding-clamp'
+                                            : item === 'Gratings'
+                                              ? '/products/gratings'
+                                              : item === 'Turnkey Projects'
+                                                ? '/products/turnkey-projects'
+                                                : item === 'Expansion Joint'
+                                                  ? '/products/expansion-joint'
+                                                  : item === 'Custom Fabrication'
+                                                    ? '/products/custom-fabrication'
+                                                    : item === 'SS Corner Guard'
+                                                      ? '/products/ss-corner-guard'
+                                                      : item === 'SS Planters'
+                                                        ? '/products/ss-planters'
+                                                        : '/products'
+                        }
+                        onClick={() => setIsMegaOpen(false)}
+                        className="group flex items-center gap-2 py-2 text-[13.5px] font-medium text-[#4A5562] transition-colors hover:text-[#E66400]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="text-[#E66400] transition-transform duration-200 group-hover:translate-x-0.5"
+                        >
+                          &rarr;
+                        </span>
+                        <span>{item}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {/* Mobile / Tablet Collapsible Menu */}
       <div
         id="mobile-navigation"
@@ -121,23 +292,64 @@ export default function Navbar() {
         }`}
       >
         <div className="space-y-1 px-4 pt-3 pb-5 sm:px-6">
-          {navLinks.map((link) => (
-            <NavLink
-              key={link.path}
-              to={link.path}
-              end={link.path === '/'}
-              onClick={() => setIsOpen(false)}
-              className={({ isActive }) =>
-                `block rounded-[4px] border-l-4 px-3 py-2.5 text-[15px] font-bold tracking-[0.04em] text-white transition-colors duration-200 ${
-                  isActive
-                    ? 'border-white bg-black/15'
-                    : 'border-transparent hover:bg-black/10'
-                }`
-              }
-            >
-              {link.name}
-            </NavLink>
-          ))}
+          {navLinks.map((link) =>
+            link.path === '/products' ? (
+              <div key={link.path}>
+                <div className="flex items-center justify-between">
+                  <NavLink
+                    to={link.path}
+                    onClick={() => setIsOpen(false)}
+                    className={({ isActive }) =>
+                      `flex-1 rounded-[4px] border-l-4 px-3 py-2.5 text-[15px] font-bold tracking-[0.04em] text-white transition-colors duration-200 ${
+                        isActive ? 'border-white bg-black/15' : 'border-transparent hover:bg-black/10'
+                      }`
+                    }
+                  >
+                    {link.name}
+                  </NavLink>
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileProductsOpen((prev) => !prev)}
+                    aria-label="Toggle product categories"
+                    className="ml-2 rounded-[4px] px-3 py-2 text-sm font-bold text-white hover:bg-black/10"
+                  >
+                    {isMobileProductsOpen ? '−' : '+'}
+                  </button>
+                </div>
+
+                {isMobileProductsOpen && (
+                  <div className="mt-1 ml-4 space-y-1 border-l border-white/30 pl-3">
+                    {megaMenuColumns.map((col) => (
+                      <Link
+                        key={col.id}
+                        to="/products"
+                        onClick={() => setIsOpen(false)}
+                        className="block py-1.5 text-[13.5px] font-semibold text-white/90 hover:text-white"
+                      >
+                        &rarr; {col.title}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <NavLink
+                key={link.path}
+                to={link.path}
+                end={link.path === '/'}
+                onClick={() => setIsOpen(false)}
+                className={({ isActive }) =>
+                  `block rounded-[4px] border-l-4 px-3 py-2.5 text-[15px] font-bold tracking-[0.04em] text-white transition-colors duration-200 ${
+                    isActive
+                      ? 'border-white bg-black/15'
+                      : 'border-transparent hover:bg-black/10'
+                  }`
+                }
+              >
+                {link.name}
+              </NavLink>
+            )
+          )}
 
           <div className="pt-3">
             <Link

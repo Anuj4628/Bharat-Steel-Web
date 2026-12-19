@@ -1,0 +1,27 @@
+import CategoryGalleryPage from '../components/CategoryGalleryPage';
+
+const imageModules = import.meta.glob('../assets/All Products/SS BUS STOP SHELTER/*.webp', {
+  eager: true,
+  import: 'default',
+});
+
+const ssBusShelterImages = Object.entries(imageModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, src], index) => {
+    const num = String(index + 1).padStart(2, '0');
+    return {
+      src,
+      alt: `SS Bus Shelter ${num} by Bharat Steel Furniture`,
+      label: `SS Bus Shelter ${num}`,
+    };
+  });
+
+export default function SSBusShelter() {
+  return (
+    <CategoryGalleryPage
+      title="SS BUS SHELTER"
+      breadcrumbLabel="SS Bus Shelter"
+      images={ssBusShelterImages}
+    />
+  );
+}
