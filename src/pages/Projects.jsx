@@ -1,29 +1,73 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { heroSlides } from '../data/heroSlides';
+import kokilabenImg from '../assets/projects/kokilaben-hospital.jpg';
+import conradPuneImg from '../assets/projects/conrad-pune.jpg';
+import mgHospitalImg from '../assets/projects/mg-hospital-parel.jpg';
 
 const SECTOR_MAP = {
   'T2 TO DHARAVI': 'Transportation',
   'GRANT ROAD TO CST': 'Transportation',
   'BKC BULLET TRAIN PROJECT': 'Transportation',
   'SHAPOORJI PALLONJI': 'Transportation',
-  'RAM MANOHAR LOHIA': 'Hospital',
+  'RAM MANOHAR LOHIA': 'College',
   'RAHEJA RESIDENCY': 'Residential',
   'AVENUE SUPERMARTS LTD.': 'Commercial',
-  'RAMADA PLAZA': 'Commercial',
+  'RAMADA PLAZA': 'Hotel',
 };
 
-const CATEGORIES = ['All Projects', 'Transportation', 'Hospital', 'Residential', 'Commercial'];
+const CATEGORIES = [
+  'All Projects',
+  'Hotel',
+  'Hospital',
+  'Transportation',
+  'College',
+  'Residential',
+  'Commercial',
+  'Pharma',
+];
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All Projects');
 
   const projects = useMemo(
-    () =>
-      heroSlides.map((slide) => ({
+    () => [
+      ...heroSlides.map((slide) => ({
         ...slide,
         sector: SECTOR_MAP[slide.headline] || 'Commercial',
       })),
+      {
+        id: 'kokilaben-hospital',
+        headline: 'KOKILABEN DHIRUBHAI AMBANI HOSPITAL',
+        location: 'ANDHERI WEST, MUMBAI',
+        tagline:
+          'Precision stainless steel fabrication and architectural metalwork for Kokilaben Dhirubhai Ambani Hospital and Medical Research Institute.',
+        image: kokilabenImg,
+        imageAlt:
+          'Kokilaben Dhirubhai Ambani Hospital and Medical Research Institute, Mumbai',
+        sector: 'Hospital',
+      },
+      {
+        id: 'mg-hospital-parel',
+        headline: 'MAHATMA GANDHI HOSPITAL',
+        location: 'PAREL, MUMBAI',
+        tagline:
+          'Durable stainless steel fabrication and architectural metalwork for Mahatma Gandhi Hospital, Parel.',
+        image: mgHospitalImg,
+        imageAlt: 'Mahatma Gandhi Hospital, Parel, Mumbai',
+        sector: 'Hospital',
+      },
+      {
+        id: 'conrad-pune',
+        headline: 'CONRAD HOTEL AND RESORTS',
+        location: 'PUNE, MAHARASHTRA',
+        tagline:
+          'Precision stainless steel fabrication and architectural metalwork for Conrad Hotel and Resorts, Pune.',
+        image: conradPuneImg,
+        imageAlt: 'Conrad Hotel and Resorts, Pune',
+        sector: 'Hotel',
+      },
+    ],
     []
   );
 
@@ -113,70 +157,81 @@ export default function Projects() {
           </div>
 
           {/* Editorial Architectural Project Grid */}
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {filteredProjects.map((project) => (
-              <article
-                key={project.id}
-                className="group flex flex-col overflow-hidden rounded-[8px] border border-stone-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E87500]/70 hover:shadow-lg"
-              >
-                {/* Project Image */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F1ED]">
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C2B20]/45 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
-                  <span className="absolute top-4 left-4 rounded-[3px] bg-[#123D2D] px-3 py-1 font-['Oswald',sans-serif] text-[11px] font-semibold tracking-[0.1em] text-white uppercase shadow-xs">
-                    {project.sector}
-                  </span>
-                </div>
-
-                {/* Project Content */}
-                <div className="flex flex-1 flex-col justify-between p-6">
-                  <div>
-                    <p className="text-[11.5px] font-bold tracking-[0.1em] text-[#E87500] uppercase">
-                      {project.location}
-                    </p>
-                    <h2 className="mt-1.5 font-['Oswald',sans-serif] text-[22px] leading-[1.15] font-bold tracking-[0.02em] text-[#20272B] uppercase transition-colors group-hover:text-[#123D2D]">
-                      {project.headline}
-                    </h2>
-                    <p className="mt-2.5 text-[14px] leading-[1.65] text-[#626B68]">
-                      {project.tagline}
-                    </p>
+          {filteredProjects.length > 0 ? (
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {filteredProjects.map((project) => (
+                <article
+                  key={project.id}
+                  className="group flex flex-col overflow-hidden rounded-[8px] border border-stone-200/90 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#E87500]/70 hover:shadow-lg"
+                >
+                  {/* Project Image */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F0F1ED]">
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0C2B20]/45 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-90" />
+                    <span className="absolute top-4 left-4 rounded-[3px] bg-[#123D2D] px-3 py-1 font-['Oswald',sans-serif] text-[11px] font-semibold tracking-[0.1em] text-white uppercase shadow-xs">
+                      {project.sector}
+                    </span>
                   </div>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-4">
-                    {project.logo ? (
-                      <img
-                        src={project.logo}
-                        alt={project.logoAlt}
-                        className="h-8 w-auto max-w-[130px] object-contain"
-                      />
-                    ) : (
-                      <span className="text-[12px] font-semibold tracking-[0.06em] text-[#123D2D] uppercase">
-                        Bharat Steel Furniture
-                      </span>
-                    )}
+                  {/* Project Content */}
+                  <div className="flex flex-1 flex-col justify-between p-6">
+                    <div>
+                      <p className="text-[11.5px] font-bold tracking-[0.1em] text-[#E87500] uppercase">
+                        {project.location}
+                      </p>
+                      <h2 className="mt-1.5 font-['Oswald',sans-serif] text-[22px] leading-[1.15] font-bold tracking-[0.02em] text-[#20272B] uppercase transition-colors group-hover:text-[#123D2D]">
+                        {project.headline}
+                      </h2>
+                      <p className="mt-2.5 text-[14px] leading-[1.65] text-[#626B68]">
+                        {project.tagline}
+                      </p>
+                    </div>
 
-                    <Link
-                      to={`/contact?product=${encodeURIComponent(project.headline)}`}
-                      className="inline-flex items-center gap-1.5 font-['Oswald',sans-serif] text-[13px] font-bold tracking-[0.08em] text-[#123D2D] uppercase transition-colors group-hover:text-[#E87500]"
-                    >
-                      Enquire
-                      <span
-                        aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-1"
+                    <div className="mt-6 flex items-center justify-between border-t border-stone-100 pt-4">
+                      {project.logo ? (
+                        <img
+                          src={project.logo}
+                          alt={project.logoAlt}
+                          className="h-8 w-auto max-w-[130px] object-contain"
+                        />
+                      ) : (
+                        <span className="text-[12px] font-semibold tracking-[0.06em] text-[#123D2D] uppercase">
+                          Bharat Steel Furniture
+                        </span>
+                      )}
+
+                      <Link
+                        to={`/contact?product=${encodeURIComponent(project.headline)}`}
+                        className="inline-flex items-center gap-1.5 font-['Oswald',sans-serif] text-[13px] font-bold tracking-[0.08em] text-[#123D2D] uppercase transition-colors group-hover:text-[#E87500]"
                       >
-                        &rarr;
-                      </span>
-                    </Link>
+                        Enquire
+                        <span
+                          aria-hidden="true"
+                          className="transition-transform duration-200 group-hover:translate-x-1"
+                        >
+                          &rarr;
+                        </span>
+                      </Link>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-[8px] border border-stone-200 bg-white px-6 py-14 text-center">
+              <p className="font-['Oswald',sans-serif] text-[20px] font-bold tracking-[0.04em] text-[#123D2D] uppercase">
+                No Projects Listed Under {activeCategory} Yet
+              </p>
+              <p className="mt-2 text-[14.5px] text-[#626B68]">
+                More {activeCategory.toLowerCase()} projects will be added soon.
+              </p>
+            </div>
+          )}
         </div>
       </section>
     </div>

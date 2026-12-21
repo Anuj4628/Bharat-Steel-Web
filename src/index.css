@@ -22,8 +22,20 @@ html {
   animation-play-state: paused;
 }
 
+.clients-marquee-track {
+  animation: industries-marquee 26s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) {
+  .clients-marquee-wrapper:hover .clients-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .industries-marquee-track {
+  .industries-marquee-track,
+  .clients-marquee-track {
     animation: none;
   }
 }

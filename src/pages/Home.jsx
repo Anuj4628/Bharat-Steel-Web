@@ -1,4 +1,5 @@
 import HeroSection from '../components/HeroSection';
+import OurEsteemedClients from '../components/OurEsteemedClients';
 import Products from './Products';
 import ValueAddedServices from './ValueAddedServices';
 import IndustriesWeServe from '../components/IndustriesWeServe';
@@ -10,6 +11,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <OurEsteemedClients />
       <Products />
       <div className="h-6 bg-[#F4F2EC] sm:h-10" aria-hidden="true" />
       <ValueAddedServices />
