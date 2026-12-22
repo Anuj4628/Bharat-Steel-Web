@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { heroSlides } from '../data/heroSlides';
+import { additionalProjects } from '../data/allProjectsData';
 import kokilabenImg from '../assets/projects/kokilaben-hospital.jpg';
 import conradPuneImg from '../assets/projects/conrad-pune.jpg';
 import mgHospitalImg from '../assets/projects/mg-hospital-parel.jpg';
@@ -67,6 +68,7 @@ export default function Projects() {
         imageAlt: 'Conrad Hotel and Resorts, Pune',
         sector: 'Hotel',
       },
+      ...additionalProjects,
     ],
     []
   );
@@ -78,58 +80,11 @@ export default function Projects() {
 
   return (
     <div className="bg-[#F8F8F5] font-['Manrope',sans-serif] text-[#20272B]">
-      {/* 1. Premium Projects Hero Section (CSS-only, no images) */}
-      <section className="relative overflow-hidden bg-[#123D2D] py-16 text-white sm:py-20 lg:py-24">
-        {/* Subtle architectural grid lines */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.07]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-[#0C2B20]/60"
-        />
-
-        <div className="relative mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav
-            aria-label="Breadcrumb"
-            className="mb-6 flex items-center gap-2 text-[13px] font-medium text-white/75"
-          >
-            <Link to="/" className="transition-colors hover:text-[#E87500]">
-              Home
-            </Link>
-            <span aria-hidden="true" className="text-white/40">
-              /
-            </span>
-            <span className="font-semibold text-white">Projects</span>
-          </nav>
-
-          <div className="max-w-3xl">
-            <div className="mb-4 h-[3px] w-16 bg-[#E87500]" />
-            <h1 className="font-['Oswald',sans-serif] text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.02] font-bold tracking-[0.02em] text-white uppercase">
-              Our Projects
-            </h1>
-            <p className="mt-3 font-['Oswald',sans-serif] text-[clamp(1.1rem,2vw,1.45rem)] font-semibold tracking-[0.08em] text-[#E87500] uppercase">
-              Engineering Excellence. Built to Last.
-            </p>
-            <p className="mt-4 max-w-2xl text-[15.5px] leading-[1.75] text-white/85 sm:text-[16.5px]">
-              Explore our project portfolio showcasing our expertise in delivering quality-driven architectural and industrial solutions across diverse sectors.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Category Filter Navigation + Project Portfolio Grid */}
-      <section className="py-12 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-[1380px] px-4 sm:px-6 lg:px-8">
-          {/* Filter Bar */}
-          <div className="mb-10 flex flex-col justify-between gap-4 border-b border-stone-200 pb-6 sm:flex-row sm:items-center">
+      {/* Category Filter Navigation + Project Portfolio Grid */}
+      <section className="pb-12 pt-4 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
+        {/* Sticky Filter Bar */}
+        <div className="sticky top-[92px] z-30 border-b border-stone-200 bg-[#F8F8F5]/95 py-4 backdrop-blur-xs lg:top-[112px] xl:top-[120px]">
+          <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
             <div className="flex items-center gap-2.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
               {CATEGORIES.map((category) => {
                 const isActive = activeCategory === category;
@@ -155,6 +110,9 @@ export default function Projects() {
               {filteredProjects.length === 1 ? 'Project' : 'Projects'}
             </span>
           </div>
+        </div>
+
+        <div className="mx-auto mt-8 max-w-[1380px] px-4 sm:mt-10 sm:px-6 lg:px-8">
 
           {/* Editorial Architectural Project Grid */}
           {filteredProjects.length > 0 ? (
