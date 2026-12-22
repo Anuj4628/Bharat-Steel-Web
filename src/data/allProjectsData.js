@@ -1,4 +1,4 @@
-import hubtownLogo from '../assets/projects/hubtown-logo.jpg';
+import hubtownLogo from '../assets/our client/hubtown-logo.png';
 
 const projectImageModules = import.meta.glob(
   '../assets/All Project Info/**/*.{webp,webP,jpg,jpeg,png,avif}',
