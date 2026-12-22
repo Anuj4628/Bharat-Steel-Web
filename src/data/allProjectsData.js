@@ -1,3 +1,5 @@
+import hubtownLogo from '../assets/projects/hubtown-logo.jpg';
+
 const projectImageModules = import.meta.glob(
   '../assets/All Project Info/**/*.{webp,webP,jpg,jpeg,png,avif}',
   {
@@ -21,6 +23,8 @@ export const additionalProjects = [
       'Stainless steel fabrication and passenger infrastructure for Adajan Surat ST Depot with Hubtown Builder.',
     image: getImage('Adajan surat st depo with Hubtown builder.webp'),
     imageAlt: 'Adajan Surat ST Depot with Hubtown Builder',
+    logo: hubtownLogo,
+    logoAlt: 'Hubtown Builder',
     sector: 'Transportation',
   },
   {

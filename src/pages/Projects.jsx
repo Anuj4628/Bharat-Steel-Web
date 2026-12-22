@@ -155,7 +155,7 @@ export default function Projects() {
                         <img
                           src={project.logo}
                           alt={project.logoAlt}
-                          className="h-8 w-auto max-w-[130px] object-contain"
+                          className="h-11 w-auto max-w-[170px] object-contain"
                         />
                       ) : (
                         <span className="text-[12px] font-semibold tracking-[0.06em] text-[#123D2D] uppercase">
