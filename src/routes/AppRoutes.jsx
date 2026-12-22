@@ -13,6 +13,7 @@ import RailingTurnkeyProject from '../pages/RailingTurnkeyProject';
 import SSDesignSteelFurniture from '../pages/SSDesignSteelFurniture';
 import SSSafetyDoorAndFrames from '../pages/SSSafetyDoorAndFrames';
 import SSDrywallCladdingClamp from '../pages/SSDrywallCladdingClamp';
+import SSPipes from '../pages/SSPipes';
 import Grating from '../pages/Grating';
 import TurnkeyProjects from '../pages/TurnkeyProjects';
 import ExpansionJoint from '../pages/ExpansionJoint';
@@ -25,6 +26,7 @@ import PVDDesignFurniture from '../pages/PVDDesignFurniture';
 import MetalWallArt from '../pages/MetalWallArt';
 import WaterJetSteelDesign from '../pages/WaterJetSteelDesign';
 import PVDCoatedScreens from '../pages/PVDCoatedScreens';
+import KitchenProjects from '../pages/KitchenProjects';
 import OtherProducts from '../pages/OtherProducts';
 import ExteriorSSRailing from '../pages/ExteriorSSRailing';
 import Facades from '../pages/Facades';
@@ -54,6 +56,7 @@ export default function AppRoutes() {
         <Route path="/products/best-stainless-steel-design-furniture-mumbai" element={<SSDesignSteelFurniture />} />
         <Route path="/products/best-stainless-steel-safety-doors-frames-mumbai" element={<SSSafetyDoorAndFrames />} />
         <Route path="/products/best-stainless-steel-drywall-stone-cladding-clamps-mumbai" element={<SSDrywallCladdingClamp />} />
+        <Route path="/products/best-stainless-steel-pipes-mumbai" element={<SSPipes />} />
         <Route path="/products/best-industrial-steel-gratings-mumbai" element={<Grating />} />
         <Route path="/products/best-industrial-turnkey-projects-mumbai" element={<TurnkeyProjects />} />
         <Route path="/products/best-expansion-joints-mumbai" element={<ExpansionJoint />} />
@@ -66,6 +69,7 @@ export default function AppRoutes() {
         <Route path="/products/best-metal-wall-art-mumbai" element={<MetalWallArt />} />
         <Route path="/products/best-waterjet-cut-steel-designs-mumbai" element={<WaterJetSteelDesign />} />
         <Route path="/products/best-pvd-coated-steel-screens-partitions-mumbai" element={<PVDCoatedScreens />} />
+        <Route path="/products/best-stainless-steel-kitchen-projects-mumbai" element={<KitchenProjects />} />
         <Route path="/products/best-stainless-steel-other-products-mumbai" element={<OtherProducts />} />
         <Route path="/products/best-stainless-steel-railings-mumbai" element={<ExteriorSSRailing />} />
         <Route path="/products/best-architectural-facade-systems-mumbai" element={<Facades />} />

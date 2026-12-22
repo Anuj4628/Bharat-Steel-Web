@@ -18,6 +18,7 @@ const megaMenuColumns = [
       'SS Design Steel Furniture',
       'SS Safety Door And Frames',
       'SS Drywall Stone Cladding Clamp',
+      'SS Pipes',
     ],
   },
   {
@@ -42,6 +43,7 @@ const megaMenuColumns = [
       'Metal Wall Art',
       'Water Jet Steel Design',
       'SS PVD Coated Screen And Partitions',
+      'Kitchen Projects',
       'Other Products',
     ],
   },

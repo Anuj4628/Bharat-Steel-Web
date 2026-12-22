@@ -9,7 +9,12 @@ const imageModules = import.meta.glob(
 );
 
 const facadesImages = Object.entries(imageModules)
-  .sort(([a], [b]) => a.localeCompare(b))
+  .sort(([a], [b]) => {
+    const aExtra = a.includes('-extra-');
+    const bExtra = b.includes('-extra-');
+    if (aExtra !== bExtra) return aExtra ? -1 : 1;
+    return a.localeCompare(b, undefined, { numeric: true });
+  })
   .map(([, src], index) => {
     const num = String(index + 1).padStart(2, '0');
     return {

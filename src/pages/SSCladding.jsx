@@ -9,7 +9,12 @@ const imageModules = import.meta.glob(
 );
 
 const ssCladdingImages = Object.entries(imageModules)
-  .sort(([a], [b]) => a.localeCompare(b))
+  .sort(([a], [b]) => {
+    const aExtra = a.includes('ss-cladding-extra-');
+    const bExtra = b.includes('ss-cladding-extra-');
+    if (aExtra !== bExtra) return aExtra ? -1 : 1;
+    return a.localeCompare(b);
+  })
   .map(([, src], index) => {
     const num = String(index + 1).padStart(2, '0');
     return {

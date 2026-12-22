@@ -90,6 +90,24 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
   {
+    id: 'ss-pipes',
+    title: 'SS Pipes',
+    category: 'Steel Products',
+    slug: 'best-stainless-steel-pipes-mumbai',
+    path: '/products/best-stainless-steel-pipes-mumbai',
+    seoTitle: 'Best Stainless Steel Pipes in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore the best stainless steel pipes in Mumbai from Bharat Steel Furniture. Round, square, rectangular, and architectural SS pipes and profiles for structural and decorative applications.',
+    overview:
+      'Engineered for architectural, structural, and industrial fabrication, our stainless steel pipes and profiles offer superior strength, corrosion resistance, and precision finishes across round, square, rectangular, and custom-slotted sections.',
+    features: [
+      'Round, Square, Rectangular & Slotted Profiles',
+      'Corrosion-Resistant 304 & 316 Grade Stainless Steel',
+      'Precision Dimensional Accuracy & Smooth Finish',
+      'Ideal for Railings, Structures & Architectural Fabrication',
+    ],
+  },
+  {
     id: 'ss-bus-shelter',
     title: 'SS Bus Shelter',
     category: 'Steel Products',
@@ -360,6 +378,24 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
   {
+    id: 'kitchen-projects',
+    title: 'Kitchen Projects',
+    category: 'Interior Projects',
+    slug: 'best-stainless-steel-kitchen-projects-mumbai',
+    path: '/products/best-stainless-steel-kitchen-projects-mumbai',
+    seoTitle: 'Best Stainless Steel Kitchen Projects in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore the best stainless steel modular kitchen projects in Mumbai from Bharat Steel Furniture. Durable, hygienic, and custom-fabricated SS kitchen cabinets and shutters.',
+    overview:
+      'Designed for hygiene, durability, and modern aesthetics, our stainless steel modular kitchen projects feature custom-fabricated cabinets, designer shutters, and precision hardware built to resist moisture, pests, and daily wear.',
+    features: [
+      'Termite-Proof, Moisture-Resistant & Hygienic SS Body',
+      'Custom Printed, Glass & Sleek Metallic Shutter Finishes',
+      'Precision Soft-Close Drawers & Modular Storage',
+      'Tailored Layouts for Residential & Commercial Kitchens',
+    ],
+  },
+  {
     id: 'pvd-coated-screens',
     title: 'PVD Coated Screens & Partitions',
     category: 'Interior Projects',
@@ -498,6 +534,7 @@ export const PRODUCT_ROUTE_BY_MENU_ITEM = {
   'SS Safety Door And Frames': '/products/best-stainless-steel-safety-doors-frames-mumbai',
   'SS Drywall Stone Cladding Clamp':
     '/products/best-stainless-steel-drywall-stone-cladding-clamps-mumbai',
+  'SS Pipes': '/products/best-stainless-steel-pipes-mumbai',
   Gratings: '/products/best-industrial-steel-gratings-mumbai',
   'Turnkey Projects': '/products/best-industrial-turnkey-projects-mumbai',
   'Expansion Joint': '/products/best-expansion-joints-mumbai',
@@ -511,6 +548,7 @@ export const PRODUCT_ROUTE_BY_MENU_ITEM = {
   'Water Jet Steel Design': '/products/best-waterjet-cut-steel-designs-mumbai',
   'SS PVD Coated Screen And Partitions':
     '/products/best-pvd-coated-steel-screens-partitions-mumbai',
+  'Kitchen Projects': '/products/best-stainless-steel-kitchen-projects-mumbai',
   'Other Products': '/products/best-stainless-steel-other-products-mumbai',
   'SS Railing': '/products/best-stainless-steel-railings-mumbai',
   Facades: '/products/best-architectural-facade-systems-mumbai',
