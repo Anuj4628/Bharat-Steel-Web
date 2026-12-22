@@ -5,7 +5,6 @@ import gardenBenchImg from '../assets/our product/Stainless Steel Garden Bench.w
 import aluminiumWindowsImg from '../assets/our product/Alluminium Sliding Windows.webp';
 import ssGateGrillImg from '../assets/our product/Stainless Steel Gate & Grill.webp';
 import ssTableChairsImg from '../assets/our product/Stainless Steel Table & Chairs 2.webp';
-import steelStretcherImg from '../assets/our product/Steel Sliding Stretcher.webp';
 
 export const products = [
   {
@@ -125,23 +124,6 @@ export const products = [
       'Industrial & Corporate Canteens',
       'Hospitals, Hostels & Institutions',
       'Commercial Kitchens & Food Courts',
-    ],
-  },
-  {
-    id: 8,
-    slug: 'best-custom-metal-fabrication-mumbai',
-    route: '/products/best-custom-metal-fabrication-mumbai',
-    name: 'Steel Sliding Stretcher',
-    category: 'Industrial & Utility Equipment',
-    image: steelStretcherImg,
-    shortDescription:
-      'Robust steel sliding stretchers engineered for smooth handling, structural stability, and dependable performance in demanding environments.',
-    description:
-      'Fabricated with heavy-duty steel framing and precision sliding mechanisms, our steel sliding stretchers are built for reliable operation in healthcare, emergency, and industrial utility applications.',
-    applications: [
-      'Hospitals & Medical Facilities',
-      'Emergency & Transit Support',
-      'Industrial & Institutional Utility',
     ],
   },
 ];

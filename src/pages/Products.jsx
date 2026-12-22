@@ -91,14 +91,14 @@ export default function Products() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          <div className="flex flex-wrap justify-center gap-4 lg:gap-5">
             {products.map((product) => {
               const targetUrl = product.route || `/products/${product.slug}`;
               return (
                 <Link
                   key={product.id}
                   to={targetUrl}
-                  className="group flex flex-col overflow-hidden rounded-[4px] border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E66400]/60 hover:shadow-md"
+                  className="group flex w-full flex-col overflow-hidden rounded-[4px] border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#E66400]/60 hover:shadow-md sm:w-[calc(50%-0.5rem)] lg:w-[calc(25%-0.9375rem)]"
                 >
                   {/* Product Image */}
                   <div className="relative h-[230px] w-full overflow-hidden bg-stone-100 sm:h-[240px] lg:h-[250px]">

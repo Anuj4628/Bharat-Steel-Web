@@ -181,7 +181,7 @@ export default function HeroSection() {
                     <img
                       src={activeSlide.logo}
                       alt={activeSlide.logoAlt}
-                      className="h-12 w-auto object-contain sm:h-14"
+                      className="h-16 w-auto object-contain sm:h-20"
                     />
                   </div>
                 </div>

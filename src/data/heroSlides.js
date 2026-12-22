@@ -13,7 +13,7 @@ import slide8RmlImg from '../assets/Hero sec images/slide 8 rml.jpg';
 import rmlLogo from '../assets/Hero sec images/rml-logo.png';
 import jkumarLogo from '../assets/Hero sec images/jkumar-logo.png';
 import hccLogo from '../assets/Hero sec images/hcc-logo.png';
-import megaLogo from '../assets/Hero sec images/mega-logo.png';
+import meilLogo from '../assets/Hero sec images/meil-logo.png';
 
 export const heroSlides = [
   {
@@ -70,8 +70,8 @@ export const heroSlides = [
     location: 'BKC, MUMBAI',
     tagline: 'Precision steel solutions supporting high-speed rail infrastructure at BKC.',
     associatedWithLabel: 'ASSOCIATED WITH',
-    logo: megaLogo,
-    logoAlt: 'Mega Infrastructures',
+    logo: meilLogo,
+    logoAlt: 'Megha Engineering & Infrastructures Limited (MEIL)',
     image: slide3Img,
     imageAlt: 'Mumbai-Ahmedabad Bullet Train Project at BKC, Mumbai',
   },
