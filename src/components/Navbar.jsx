@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import bharatLogo from '../assets/logo/bharat-logo.png';
 import { navLinks } from '../data/navigation';
@@ -42,6 +42,7 @@ const megaMenuColumns = [
       'Metal Wall Art',
       'Water Jet Steel Design',
       'SS PVD Coated Screen And Partitions',
+      'Other Products',
     ],
   },
   {
@@ -64,6 +65,22 @@ export default function Navbar() {
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
   const closeTimerRef = useRef(null);
+
+  useEffect(() => {
+    const handleOpenMegaMenu = () => {
+      if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+      if (window.innerWidth >= 1024) {
+        setIsMegaOpen(true);
+      } else {
+        setIsOpen(true);
+        setIsMobileProductsOpen(true);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+    window.addEventListener('open-products-megamenu', handleOpenMegaMenu);
+    return () =>
+      window.removeEventListener('open-products-megamenu', handleOpenMegaMenu);
+  }, []);
 
   const openMegaMenu = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);

@@ -25,6 +25,7 @@ import PVDDesignFurniture from '../pages/PVDDesignFurniture';
 import MetalWallArt from '../pages/MetalWallArt';
 import WaterJetSteelDesign from '../pages/WaterJetSteelDesign';
 import PVDCoatedScreens from '../pages/PVDCoatedScreens';
+import OtherProducts from '../pages/OtherProducts';
 import ExteriorSSRailing from '../pages/ExteriorSSRailing';
 import Facades from '../pages/Facades';
 import Canopy from '../pages/Canopy';
@@ -65,6 +66,7 @@ export default function AppRoutes() {
         <Route path="/products/best-metal-wall-art-mumbai" element={<MetalWallArt />} />
         <Route path="/products/best-waterjet-cut-steel-designs-mumbai" element={<WaterJetSteelDesign />} />
         <Route path="/products/best-pvd-coated-steel-screens-partitions-mumbai" element={<PVDCoatedScreens />} />
+        <Route path="/products/best-stainless-steel-other-products-mumbai" element={<OtherProducts />} />
         <Route path="/products/best-stainless-steel-railings-mumbai" element={<ExteriorSSRailing />} />
         <Route path="/products/best-architectural-facade-systems-mumbai" element={<Facades />} />
         <Route path="/products/best-stainless-steel-canopies-mumbai" element={<Canopy />} />

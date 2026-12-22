@@ -147,6 +147,20 @@ export default function Products() {
               );
             })}
           </div>
+
+          {/* Explore All Products Button */}
+          <div className="mt-10 flex justify-center sm:mt-12">
+            <button
+              type="button"
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent('open-products-megamenu'))
+              }
+              className="inline-flex items-center gap-2.5 rounded-[4px] bg-[#163828] px-7 py-3.5 font-['Oswald',sans-serif] text-[15px] font-bold tracking-[0.08em] text-white uppercase shadow-md transition-colors duration-200 hover:bg-[#E87500]"
+            >
+              <span>Explore All Products</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
         </div>
       </section>
 

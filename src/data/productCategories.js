@@ -378,6 +378,24 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
   {
+    id: 'other-products',
+    title: 'Other Products',
+    category: 'Interior Projects',
+    slug: 'best-stainless-steel-other-products-mumbai',
+    path: '/products/best-stainless-steel-other-products-mumbai',
+    seoTitle: 'Best Stainless Steel Hardware & Other Products in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore spigots, glass clamps, spider fittings, balusters, standoffs, and other stainless steel architectural hardware in Mumbai by Bharat Steel Furniture.',
+    overview:
+      'Precision-machined stainless steel architectural hardware including glass spigots, D-clamps, spider fittings, baluster posts, and standoffs engineered for clean, secure interior and railing installations.',
+    features: [
+      'Precision-Machined Stainless Steel Fittings',
+      'Glass Spigots, Clamps, Spider Fittings & Standoffs',
+      'Brushed & Mirror Architectural Finishes',
+      'Reliable Load-Bearing & Easy Installation',
+    ],
+  },
+  {
     id: 'exterior-ss-railing',
     title: 'SS Railing',
     category: 'Exterior Projects',
@@ -493,6 +511,7 @@ export const PRODUCT_ROUTE_BY_MENU_ITEM = {
   'Water Jet Steel Design': '/products/best-waterjet-cut-steel-designs-mumbai',
   'SS PVD Coated Screen And Partitions':
     '/products/best-pvd-coated-steel-screens-partitions-mumbai',
+  'Other Products': '/products/best-stainless-steel-other-products-mumbai',
   'SS Railing': '/products/best-stainless-steel-railings-mumbai',
   Facades: '/products/best-architectural-facade-systems-mumbai',
   Canopies: '/products/best-stainless-steel-canopies-mumbai',

@@ -1,9 +1,12 @@
 import CategoryGalleryPage from '../components/CategoryGalleryPage';
 
-const imageModules = import.meta.glob('../assets/All Products/SS DUSTBIN/*.webp', {
-  eager: true,
-  import: 'default',
-});
+const imageModules = import.meta.glob(
+  '../assets/All Products/SS DUSTBIN/*.{webp,jpg,jpeg,png}',
+  {
+    eager: true,
+    import: 'default',
+  }
+);
 
 const ssDustbinImages = Object.entries(imageModules)
   .sort(([a], [b]) => a.localeCompare(b))
