@@ -108,6 +108,24 @@ export const PRODUCT_CATEGORIES = [
     ],
   },
   {
+    id: 'ss-swimming-pool-railings',
+    title: 'SS Swimming Pool Railings',
+    category: 'Steel Products',
+    slug: 'best-stainless-steel-swimming-pool-railings-mumbai',
+    path: '/products/best-stainless-steel-swimming-pool-railings-mumbai',
+    seoTitle: 'Best Stainless Steel Swimming Pool Railings in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore the best stainless steel swimming pool railings in Mumbai from Bharat Steel Furniture. Marine-grade 316 SS pool handrails, ladders, and custom poolside safety railings.',
+    overview:
+      'Fabricated from marine-grade 316 stainless steel for superior resistance to chlorine and moisture, our swimming pool railings, handrails, and entry ladders ensure safe, ergonomic support and lasting mirror-polished elegance.',
+    features: [
+      'Marine-Grade 316 Stainless Steel for Chlorine Resistance',
+      'Ergonomic Curved & Custom Poolside Handrail Designs',
+      'Secure Deck-Mounted Flanges & Non-Slip Grip Options',
+      'Ideal for Hotels, Resorts, Clubs & Residential Pools',
+    ],
+  },
+  {
     id: 'ss-bus-shelter',
     title: 'SS Bus Shelter',
     category: 'Steel Products',
@@ -231,6 +249,24 @@ export const PRODUCT_CATEGORIES = [
       'Flush, Traffic-Safe Floor & Wall Profiles',
       'Durable Stainless Steel Cover Plates & Assemblies',
       'Suitable for Malls, Hospitals & Infrastructure',
+    ],
+  },
+  {
+    id: 'aluminium-glass-railing-profile',
+    title: 'Aluminium Glass Railing Profile',
+    category: 'Industrial Projects',
+    slug: 'best-aluminium-glass-railing-profile-mumbai',
+    path: '/products/best-aluminium-glass-railing-profile-mumbai',
+    seoTitle: 'Best Aluminium Glass Railing Profile in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore the best aluminium glass railing profiles in Mumbai from Bharat Steel Furniture. Heavy-duty base channels, U-profiles, and architectural handrail sections for frameless glass railings.',
+    overview:
+      'Engineered for frameless and semi-frameless glass railing installations, our extruded aluminium glass railing profiles deliver high structural rigidity, corrosion resistance, and sleek anodized or wood-grain finishes for commercial and industrial projects.',
+    features: [
+      'Heavy-Duty Extruded Aluminium Base Shoe & U-Channels',
+      'Anodized Silver, Wood-Grain & Custom Powder-Coated Finishes',
+      'Compatible with 10mm to 19mm Toughened & Laminated Glass',
+      'Ideal for Balconies, Malls, Atriums & Commercial Facades',
     ],
   },
   {
@@ -521,6 +557,24 @@ export const PRODUCT_CATEGORIES = [
       'Custom Sizes for Balconies, Gardens & Patios',
     ],
   },
+  {
+    id: 'sliding-window',
+    title: 'Sliding Window',
+    category: 'Exterior Projects',
+    slug: 'best-sliding-windows-mumbai',
+    path: '/products/best-sliding-windows-mumbai',
+    seoTitle: 'Best Sliding Windows in Mumbai | Bharat Steel Furniture',
+    metaDescription:
+      'Explore the best sliding windows in Mumbai from Bharat Steel Furniture. Smooth-gliding architectural sliding and bi-fold window systems for homes and commercial spaces.',
+    overview:
+      'Engineered for smooth operation, weather resistance, and expansive views, our architectural sliding window systems combine slim-profile frames with precision tracks and toughened glass for residential and commercial exteriors.',
+    features: [
+      'Smooth Multi-Track Sliding & Bi-Fold Mechanisms',
+      'Weather-Sealed Frames for Dust & Rain Protection',
+      'Slim Architectural Profiles Maximizing Natural Light',
+      'Custom Sizes & Finishes for Homes, Offices & Balconies',
+    ],
+  },
 ];
 
 export const PRODUCT_ROUTE_BY_MENU_ITEM = {
@@ -535,11 +589,15 @@ export const PRODUCT_ROUTE_BY_MENU_ITEM = {
   'SS Drywall Stone Cladding Clamp':
     '/products/best-stainless-steel-drywall-stone-cladding-clamps-mumbai',
   'SS Pipes': '/products/best-stainless-steel-pipes-mumbai',
+  'SS Swimming Pool Railings':
+    '/products/best-stainless-steel-swimming-pool-railings-mumbai',
   Gratings: '/products/best-industrial-steel-gratings-mumbai',
   'Turnkey Projects': '/products/best-industrial-turnkey-projects-mumbai',
   'Expansion Joint': '/products/best-expansion-joints-mumbai',
   'Custom Fabrication': '/products/best-custom-metal-fabrication-mumbai',
   'SS Corner Guard': '/products/best-stainless-steel-corner-guards-mumbai',
+  'Aluminium Glass Railing Profile':
+    '/products/best-aluminium-glass-railing-profile-mumbai',
   'SS Planters': '/products/best-stainless-steel-planters-mumbai',
   'Residential Railing': '/products/best-residential-stainless-steel-railings-mumbai',
   'SS Cladding': '/products/best-stainless-steel-cladding-mumbai',
@@ -555,4 +613,5 @@ export const PRODUCT_ROUTE_BY_MENU_ITEM = {
   Canopies: '/products/best-stainless-steel-canopies-mumbai',
   Pergola: '/products/best-stainless-steel-pergolas-mumbai',
   'SS Swing': '/products/best-stainless-steel-swings-mumbai',
+  'Sliding Window': '/products/best-sliding-windows-mumbai',
 };

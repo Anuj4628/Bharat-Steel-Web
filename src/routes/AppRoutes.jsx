@@ -14,11 +14,13 @@ import SSDesignSteelFurniture from '../pages/SSDesignSteelFurniture';
 import SSSafetyDoorAndFrames from '../pages/SSSafetyDoorAndFrames';
 import SSDrywallCladdingClamp from '../pages/SSDrywallCladdingClamp';
 import SSPipes from '../pages/SSPipes';
+import SSSwimmingPoolRailings from '../pages/SSSwimmingPoolRailings';
 import Grating from '../pages/Grating';
 import TurnkeyProjects from '../pages/TurnkeyProjects';
 import ExpansionJoint from '../pages/ExpansionJoint';
 import CustomFabrication from '../pages/CustomFabrication';
 import SSCornerGuards from '../pages/SSCornerGuards';
+import AluminiumGlassRailingProfile from '../pages/AluminiumGlassRailingProfile';
 import SSPlanters from '../pages/SSPlanters';
 import ResidentialRailing from '../pages/ResidentialRailing';
 import SSCladding from '../pages/SSCladding';
@@ -33,6 +35,7 @@ import Facades from '../pages/Facades';
 import Canopy from '../pages/Canopy';
 import Pergolas from '../pages/Pergolas';
 import SSSwings from '../pages/SSSwings';
+import SlidingWindow from '../pages/SlidingWindow';
 import Projects from '../pages/Projects';
 import Certificates from '../pages/Certificates';
 import Contact from '../pages/Contact';
@@ -57,11 +60,13 @@ export default function AppRoutes() {
         <Route path="/products/best-stainless-steel-safety-doors-frames-mumbai" element={<SSSafetyDoorAndFrames />} />
         <Route path="/products/best-stainless-steel-drywall-stone-cladding-clamps-mumbai" element={<SSDrywallCladdingClamp />} />
         <Route path="/products/best-stainless-steel-pipes-mumbai" element={<SSPipes />} />
+        <Route path="/products/best-stainless-steel-swimming-pool-railings-mumbai" element={<SSSwimmingPoolRailings />} />
         <Route path="/products/best-industrial-steel-gratings-mumbai" element={<Grating />} />
         <Route path="/products/best-industrial-turnkey-projects-mumbai" element={<TurnkeyProjects />} />
         <Route path="/products/best-expansion-joints-mumbai" element={<ExpansionJoint />} />
         <Route path="/products/best-custom-metal-fabrication-mumbai" element={<CustomFabrication />} />
         <Route path="/products/best-stainless-steel-corner-guards-mumbai" element={<SSCornerGuards />} />
+        <Route path="/products/best-aluminium-glass-railing-profile-mumbai" element={<AluminiumGlassRailingProfile />} />
         <Route path="/products/best-stainless-steel-planters-mumbai" element={<SSPlanters />} />
         <Route path="/products/best-residential-stainless-steel-railings-mumbai" element={<ResidentialRailing />} />
         <Route path="/products/best-stainless-steel-cladding-mumbai" element={<SSCladding />} />
@@ -76,6 +81,7 @@ export default function AppRoutes() {
         <Route path="/products/best-stainless-steel-canopies-mumbai" element={<Canopy />} />
         <Route path="/products/best-stainless-steel-pergolas-mumbai" element={<Pergolas />} />
         <Route path="/products/best-stainless-steel-swings-mumbai" element={<SSSwings />} />
+        <Route path="/products/best-sliding-windows-mumbai" element={<SlidingWindow />} />
 
         {/* Legacy Route Redirects -> Canonical SEO URLs */}
         <Route path="/products/railing-turnkey-project" element={<Navigate to="/products/best-railing-turnkey-projects-mumbai" replace />} />

@@ -19,6 +19,7 @@ const megaMenuColumns = [
       'SS Safety Door And Frames',
       'SS Drywall Stone Cladding Clamp',
       'SS Pipes',
+      'SS Swimming Pool Railings',
     ],
   },
   {
@@ -30,6 +31,7 @@ const megaMenuColumns = [
       'Expansion Joint',
       'Custom Fabrication',
       'SS Corner Guard',
+      'Aluminium Glass Railing Profile',
     ],
   },
   {
@@ -58,6 +60,7 @@ const megaMenuColumns = [
       'SS Benches',
       'Pergola',
       'SS Swing',
+      'Sliding Window',
     ],
   },
 ];
@@ -241,7 +244,7 @@ export default function Navbar() {
             {megaMenuColumns.map((col) => (
               <div key={col.id} className="flex flex-col">
                 {/* Category Heading + Thin Orange Underline */}
-                <h3 className="text-[14px] font-bold tracking-[0.06em] text-[#1A232C] uppercase">
+                <h3 className="text-[15.5px] font-extrabold tracking-[0.06em] text-[#1A232C] uppercase">
                   {col.title}
                 </h3>
                 <span className="mt-1.5 mb-3 h-[2px] w-12 bg-[#E66400]" />
@@ -253,7 +256,7 @@ export default function Navbar() {
                       <Link
                         to={PRODUCT_ROUTE_BY_MENU_ITEM[item] || '/products'}
                         onClick={() => setIsMegaOpen(false)}
-                        className="group flex items-center gap-2 py-2 text-[13.5px] font-medium text-[#4A5562] transition-colors hover:text-[#E66400]"
+                        className="group flex items-center gap-2 py-2 text-[14.5px] font-semibold text-[#4A5562] transition-colors hover:text-[#E66400]"
                       >
                         <span
                           aria-hidden="true"
