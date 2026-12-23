@@ -69,6 +69,7 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isMegaOpen, setIsMegaOpen] = useState(false);
   const [isMobileProductsOpen, setIsMobileProductsOpen] = useState(false);
+  const [openMobileCategoryId, setOpenMobileCategoryId] = useState(null);
   const closeTimerRef = useRef(null);
 
   useEffect(() => {
@@ -286,40 +287,72 @@ export default function Navbar() {
           {navLinks.map((link) =>
             link.path === '/products' ? (
               <div key={link.path}>
-                <div className="flex items-center justify-between">
-                  <NavLink
-                    to={link.path}
-                    onClick={() => setIsOpen(false)}
-                    className={({ isActive }) =>
-                      `flex-1 rounded-[4px] border-l-4 px-3 py-2.5 text-[15px] font-bold tracking-[0.04em] text-white transition-colors duration-200 ${
-                        isActive ? 'border-white bg-black/15' : 'border-transparent hover:bg-black/10'
-                      }`
-                    }
-                  >
-                    {link.name}
-                  </NavLink>
-                  <button
-                    type="button"
-                    onClick={() => setIsMobileProductsOpen((prev) => !prev)}
-                    aria-label="Toggle product categories"
-                    className="ml-2 rounded-[4px] px-3 py-2 text-sm font-bold text-white hover:bg-black/10"
-                  >
-                    {isMobileProductsOpen ? '−' : '+'}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileProductsOpen((prev) => !prev)}
+                  className={`flex w-full items-center justify-between rounded-[4px] border-l-4 px-3 py-2.5 text-left text-[15px] font-bold tracking-[0.04em] text-white transition-colors duration-200 ${
+                    isMobileProductsOpen
+                      ? 'border-white bg-black/15'
+                      : 'border-transparent hover:bg-black/10'
+                  }`}
+                >
+                  <span>{link.name}</span>
+                  <span className="text-xs">{isMobileProductsOpen ? '▾' : '▸'}</span>
+                </button>
 
                 {isMobileProductsOpen && (
-                  <div className="mt-1 ml-4 space-y-1 border-l border-white/30 pl-3">
-                    {megaMenuColumns.map((col) => (
-                      <Link
-                        key={col.id}
-                        to="/products"
-                        onClick={() => setIsOpen(false)}
-                        className="block py-1.5 text-[13.5px] font-semibold text-white/90 hover:text-white"
-                      >
-                        &rarr; {col.title}
-                      </Link>
-                    ))}
+                  <div className="mt-1 ml-4 max-h-[60vh] space-y-1 overflow-y-auto border-l border-white/30 pr-1 pl-3">
+                    <Link
+                      to="/products"
+                      onClick={() => {
+                        setIsOpen(false);
+                        setIsMobileProductsOpen(false);
+                        setOpenMobileCategoryId(null);
+                      }}
+                      className="block rounded-[4px] py-1.5 text-[13.5px] font-bold text-white underline underline-offset-4 hover:text-white/90"
+                    >
+                      View All Products Overview &rarr;
+                    </Link>
+                    {megaMenuColumns.map((col) => {
+                      const isCatOpen = openMobileCategoryId === col.id;
+                      return (
+                        <div key={col.id}>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setOpenMobileCategoryId((prev) =>
+                                prev === col.id ? null : col.id
+                              )
+                            }
+                            className="flex w-full items-center justify-between rounded-[4px] py-1.5 pr-2 text-left text-[13.5px] font-bold text-white/95 hover:bg-black/10 hover:text-white"
+                          >
+                            <span>&rarr; {col.title}</span>
+                            <span className="ml-2 text-xs">
+                              {isCatOpen ? '▾' : '▸'}
+                            </span>
+                          </button>
+
+                          {isCatOpen && (
+                            <div className="mt-0.5 ml-3 space-y-0.5 border-l border-white/25 pl-3">
+                              {col.items.map((item) => (
+                                <Link
+                                  key={item}
+                                  to={PRODUCT_ROUTE_BY_MENU_ITEM[item] || '/products'}
+                                  onClick={() => {
+                                    setIsOpen(false);
+                                    setIsMobileProductsOpen(false);
+                                    setOpenMobileCategoryId(null);
+                                  }}
+                                  className="block py-1.5 text-[13px] font-medium text-white/90 hover:text-white"
+                                >
+                                  &rarr; {item}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
